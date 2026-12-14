@@ -16,7 +16,7 @@ if __name__ == "__main__":
     base_price = 150.0
     discount_pct = 15.0
     res = calc_discount(base_price, discount_pct)
-    print(f"Price with discount: {res:.2f}")
+    print(f"Цена со скидкой {discount_pct}%: {res:.2f} руб.")
 
     vat_amount = calc_vat(res)
     print(f"VAT amount (20%): {vat_amount:.2f}")
