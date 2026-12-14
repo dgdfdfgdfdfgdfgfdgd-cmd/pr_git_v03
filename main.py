@@ -5,8 +5,18 @@ def calc_discount(price: float, pct: float) -> float:
     return round(price * (1 - pct / 100), 2)
 
 
+def calc_vat(price: float, rate: float = 20.0) -> float:
+    """Рассчитывает сумму НДС по указанной ставке (по умолчанию 20%)."""
+    if price < 0 or rate < 0:
+        raise ValueError("Цена и ставка НДС не могут быть отрицательными")
+    return round(price * (rate / 100), 2)
+
+
 if __name__ == "__main__":
     base_price = 150.0
     discount_pct = 15.0
     res = calc_discount(base_price, discount_pct)
     print(f"Price with discount: {res:.2f}")
+
+    vat_amount = calc_vat(res)
+    print(f"VAT amount (20%): {vat_amount:.2f}")
